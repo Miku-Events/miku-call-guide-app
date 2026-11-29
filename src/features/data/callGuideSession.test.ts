@@ -324,7 +324,7 @@ describe('callGuideSession', () => {
     await expect(request).resolves.toMatchObject({
       data: { songs: [{ id: 'cached' }] },
       source: 'cache',
-      warning: expect.stringContaining('캐시'),
+      warning: expect.stringContaining('저장해 둔 내용을 보여 드리고 있어요'),
     })
     expect(callGuideSessionSnapshotForTests()).toMatchObject({ manifests: 1, pendingManifests: 0 })
     expect(vi.getTimerCount()).toBe(0)
@@ -510,7 +510,7 @@ describe('callGuideSession', () => {
     await expect(refresh).resolves.toMatchObject({
       data: { id: 'a' },
       source: 'cache',
-      warning: expect.stringContaining('캐시'),
+      warning: expect.stringContaining('저장해 둔 내용을 보여 드리고 있어요'),
     })
     expect(callGuideSessionSnapshotForTests().pendingSongs).toBe(0)
     expect(vi.getTimerCount()).toBe(0)

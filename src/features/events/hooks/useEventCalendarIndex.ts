@@ -23,9 +23,9 @@ export function useEventCalendarIndex(rootManifestUrl: string) {
         setData(result)
         setError(null)
       }
-    }).catch((loadError: unknown) => {
+    }).catch(() => {
       if (!controller.signal.aborted) {
-        setError(loadError instanceof Error ? loadError.message : 'Event calendar index load failed.')
+        setError('일정을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.')
       }
     }).finally(() => {
       if (!controller.signal.aborted) {

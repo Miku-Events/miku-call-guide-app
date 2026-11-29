@@ -43,6 +43,11 @@ export function SpoilerDisclaimerGate({ children }: SpoilerDisclaimerGateProps) 
       data-testid="spoiler-disclaimer-gate"
       minHeight="100dvh"
     >
+      {/* The app header is not mounted yet, so the gate carries the brand itself. */}
+      <p aria-hidden="true" className="spoiler-disclaimer-brand">
+        <span className="app-brand-mark" />
+        미쿠 콜 가이드
+      </p>
       <Dialog
         ref={dialogRef}
         aria-describedby={DESCRIPTION_ID}

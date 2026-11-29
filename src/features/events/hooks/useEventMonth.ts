@@ -71,7 +71,7 @@ export function useEventMonth(
         if (err && typeof err === 'object' && 'name' in err && err.name === 'AbortError') return
         if (!controller.signal.aborted) {
           setLoadedMonth(null)
-          setError(err instanceof Error ? err.message : 'Event calendar month load failed.')
+          setError('이 달의 일정을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.')
         }
       } finally {
         if (!controller.signal.aborted) {

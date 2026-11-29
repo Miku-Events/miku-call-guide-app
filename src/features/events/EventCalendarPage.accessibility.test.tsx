@@ -195,7 +195,7 @@ describe('EventCalendarPage accessibility', () => {
     render(<EventCalendarPage />)
 
     expect(await screen.findByText('미리보기 · 읽기 전용')).toBeInTheDocument()
-    expect(screen.getByRole('status')).toHaveTextContent('로그인, 일정 제보, 수정 요청은 canonical 운영 도메인')
+    expect(screen.getByRole('status')).toHaveTextContent('로그인과 일정 제보·수정 요청은 실제 사이트에서')
     expect(screen.queryByRole('button', { name: '일정 추가' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: '성공 알림' })).not.toBeInTheDocument()
   })

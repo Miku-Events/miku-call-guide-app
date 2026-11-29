@@ -206,13 +206,62 @@ export async function fetchJson<T>(
   }
 }
 
+/** Maps an internal resource label to the noun a fan would use for it. */
+function userFacingResourceName(label: string): string {
+  if (label.startsWith('call-guide manifest')) {
+    return '곡 목록'
+  }
+  if (label.startsWith('event calendar index')) {
+    return '일정'
+  }
+  if (label.startsWith('event detail')) {
+    return '일정 상세'
+  }
+  if (label.startsWith('곡 데이터')) {
+    return '곡 가이드'
+  }
+  return '데이터'
+}
+
+/** "방금", "3시간 전에", "어제", "11월 2일에": when the shown copy was saved, in words. */
+export function describeSavedAt(savedAt: string, nowMs: number = Date.now()): string {
+  const savedMs = Date.parse(savedAt)
+  if (Number.isNaN(savedMs)) {
+    return '이전에'
+  }
+  const minutes = Math.max(0, Math.floor((nowMs - savedMs) / 60_000))
+  if (minutes < 1) {
+    return '방금'
+  }
+  if (minutes < 60) {
+    return `${minutes}분 전에`
+  }
+  const hours = Math.floor(minutes / 60)
+  if (hours < 24) {
+    return `${hours}시간 전에`
+  }
+  const days = Math.floor(hours / 24)
+  if (days === 1) {
+    return '어제'
+  }
+  if (days < 7) {
+    return `${days}일 전에`
+  }
+  const saved = new Date(savedMs)
+  return `${saved.getMonth() + 1}월 ${saved.getDate()}일에`
+}
+
 export function fallbackWarning(
   label: string,
   entry: Pick<CacheEntry<unknown>, 'freshness' | 'savedAt'>,
+  nowMs: number = Date.now(),
 ): string {
+  const resource = userFacingResourceName(label)
+  const savedWhen = describeSavedAt(entry.savedAt, nowMs)
+  const shown = `${resource}의 최신 내용을 불러오지 못해 ${savedWhen} 저장해 둔 내용을 보여 드리고 있어요.`
   return entry.freshness === 'stale'
-    ? `최신 ${label}을 불러오지 못해 ${entry.savedAt}의 오래된 캐시 snapshot을 사용 중입니다.`
-    : `최신 ${label}을 불러오지 못해 ${entry.savedAt} 캐시를 사용 중입니다.`
+    ? `${shown} 그 사이 바뀐 내용이 있을 수 있어요.`
+    : shown
 }
 
 interface VersionedResourceConfig<T> {

@@ -210,7 +210,7 @@ export function EventCalendarPage() {
     >
       {submissionReadOnly ? (
         <StatusBanner icon={<LockKeyhole size={18} aria-hidden="true" />} role="status" variant="info">
-          이 미리보기 환경은 읽기 전용입니다. 로그인, 일정 제보, 수정 요청은 canonical 운영 도메인에서만 사용할 수 있습니다.
+          미리보기 사이트라서 둘러보기만 할 수 있어요. 로그인과 일정 제보·수정 요청은 실제 사이트에서 해 주세요.
         </StatusBanner>
       ) : null}
 

@@ -52,7 +52,7 @@ export function XPostEmbed({ link }: XPostEmbedProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [failedUrl, setFailedUrl] = useState<string | null>(null)
   const failed = failedUrl === link.url
-  const label = localizedText(link.label, 'ko', ['ja', 'en']) || 'X announcement'
+  const label = localizedText(link.label, 'ko', ['ja', 'en']) || 'X 공지'
 
   useEffect(() => {
     let cancelled = false
@@ -79,7 +79,7 @@ export function XPostEmbed({ link }: XPostEmbedProps) {
       <blockquote className="twitter-tweet" data-conversation="none" data-dnt="true" data-theme="dark">
         <a href={link.url}>{label}</a>
       </blockquote>
-      {failed ? <p className="event-x-embed-fallback">임베드를 불러오지 못했습니다. 링크로 공지를 확인하세요.</p> : null}
+      {failed ? <p className="event-x-embed-fallback">게시물을 불러오지 못했어요. 링크를 눌러 X에서 공지를 확인해 주세요.</p> : null}
     </div>
   )
 }

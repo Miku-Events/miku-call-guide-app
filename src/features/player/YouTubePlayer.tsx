@@ -114,7 +114,7 @@ function MockPlayerSession({
         value={timeMs}
       />
       <div>
-        <ButtonGroup label="Player controls" size="sm">
+        <ButtonGroup label="플레이어 조작" size="sm">
           <Button
             label={playing ? 'Pause' : 'Play'}
             icon={playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
@@ -254,20 +254,20 @@ function RealPlayerSession({
       }
       const host = hostRef.current
       if (!host) {
-        fail('YouTube 플레이어를 표시할 수 없습니다.')
+        fail('이 브라우저에서는 YouTube 영상을 띄울 수 없어요.')
         return
       }
       const mount = document.createElement('div')
       host.replaceChildren(mount)
       controller.readyTimeoutId = window.setTimeout(
-        () => fail('YouTube 플레이어 준비 시간이 초과되었습니다.'),
+        () => fail('YouTube 영상이 너무 오래 걸려서 멈췄어요.'),
         PLAYER_READY_TIMEOUT_MS,
       )
       controller.player = new window.YT.Player(mount, {
         videoId,
         playerVars: { rel: 0, modestbranding: 1, playsinline: 1, start: Math.floor(initialTimeMs / 1000) },
         events: {
-          onError: () => fail('YouTube 플레이어를 시작하지 못했습니다.'),
+          onError: () => fail('YouTube 영상을 재생하지 못했어요.'),
           onReady: () => {
             if (controller.disposed || controller.failed || controller.ready || !controller.player) {
               return
@@ -295,7 +295,7 @@ function RealPlayerSession({
       if (controller.disposed || (error && typeof error === 'object' && 'name' in error && error.name === 'AbortError')) {
         return
       }
-      fail('YouTube 플레이어를 불러오지 못했습니다.')
+      fail('YouTube 영상을 불러오지 못했어요.')
     })
 
     return () => {
@@ -330,13 +330,13 @@ function RealPlayerSession({
       <div ref={hostRef} className="youtube-player-host" />
       {loadState === 'loading' ? (
         <p className="text-sm text-[var(--color-text-secondary)]" role="status">
-          YouTube 플레이어를 불러오는 중입니다.
+          YouTube 영상을 불러오고 있어요.
         </p>
       ) : null}
-      {loadState === 'ready' ? <p className="sr-only" role="status">YouTube 플레이어가 준비되었습니다.</p> : null}
+      {loadState === 'ready' ? <p className="sr-only" role="status">YouTube 영상이 준비됐어요.</p> : null}
       {loadState === 'error' ? (
         <div className="flex flex-col gap-3" role="alert">
-          <p>{loadError}</p>
+          <p>{loadError} 가사와 콜은 그대로 보면서 연습할 수 있어요.</p>
           <div className="flex flex-wrap gap-2">
             <Button
               label="다시 시도"

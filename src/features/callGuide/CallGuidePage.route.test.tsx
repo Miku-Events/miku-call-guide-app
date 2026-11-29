@@ -202,7 +202,7 @@ describe('CallGuidePage route identity', () => {
     render(<CallGuidePage />)
 
     expect(screen.getByTestId('layout-content')).toHaveAttribute('aria-busy', 'true')
-    expect(screen.getByRole('status')).toHaveTextContent('곡 가이드를 불러오는 중입니다.')
+    expect(screen.getByRole('status')).toHaveTextContent('곡 가이드를 불러오고 있어요.')
   })
 
   it('does not render song A while a rerendered song B route is loading', async () => {
@@ -239,7 +239,7 @@ describe('CallGuidePage route identity', () => {
     harness.songId = 'song-b'
     rerender(<CallGuidePage />)
 
-    expect(await screen.findByText('Song B load failed.')).toBeInTheDocument()
+    expect(await screen.findByText('곡 가이드를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.')).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Song A' })).not.toBeInTheDocument()
   })
 
@@ -251,8 +251,8 @@ describe('CallGuidePage route identity', () => {
 
     render(<CallGuidePage />)
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Song load failed.')
-    expect(screen.getByRole('link', { name: '카탈로그로 돌아가기' })).toHaveAttribute('href', '/')
+    expect(await screen.findByRole('alert')).toHaveTextContent('곡 목록을 불러오지 못했어요')
+    expect(screen.getByRole('link', { name: '곡 목록으로 돌아가기' })).toHaveAttribute('href', '/')
     fireEvent.click(screen.getByRole('button', { name: '다시 시도' }))
 
     expect(await screen.findByRole('heading', { name: 'Song A' })).toBeInTheDocument()
@@ -267,7 +267,7 @@ describe('CallGuidePage route identity', () => {
 
     render(<CallGuidePage />)
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Song data failed.')
+    expect(await screen.findByRole('alert')).toHaveTextContent('곡 가이드를 불러오지 못했어요')
     fireEvent.click(screen.getByRole('button', { name: '다시 시도' }))
 
     expect(await screen.findByRole('heading', { name: 'Song A' })).toBeInTheDocument()
@@ -285,7 +285,7 @@ describe('CallGuidePage route identity', () => {
       .mockResolvedValueOnce(songResult('song-a', 'Song A again'))
 
     const { rerender } = render(<CallGuidePage />)
-    expect(await screen.findByRole('alert')).toHaveTextContent('Song A failed.')
+    expect(await screen.findByRole('alert')).toHaveTextContent('곡 가이드를 불러오지 못했어요')
     fireEvent.click(screen.getByRole('button', { name: '다시 시도' }))
     expect(await screen.findByRole('heading', { name: 'Song A' })).toBeInTheDocument()
     expect(harness.fetchSong.mock.calls[1][2]).toMatchObject({ force: true })
@@ -308,7 +308,7 @@ describe('CallGuidePage route identity', () => {
       .mockResolvedValueOnce(songResult('song-a', 'Song A after return'))
 
     const { rerender } = render(<CallGuidePage />)
-    expect(await screen.findByRole('alert')).toHaveTextContent('Manifest failed.')
+    expect(await screen.findByRole('alert')).toHaveTextContent('곡 목록을 불러오지 못했어요')
     fireEvent.click(screen.getByRole('button', { name: '다시 시도' }))
     await waitFor(() => expect(harness.fetchSong).toHaveBeenCalledTimes(1))
     expect(harness.fetchCallGuideManifest.mock.calls[1][1]).toMatchObject({ force: true })
@@ -343,7 +343,7 @@ describe('CallGuidePage route identity', () => {
 
     render(<CallGuidePage />)
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Upstream aborted.')
+    expect(await screen.findByRole('alert')).toHaveTextContent('곡 목록을 불러오지 못했어요')
   })
 
   it('rerenders the guide only when playback crosses a lyric boundary', async () => {

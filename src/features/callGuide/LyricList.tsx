@@ -509,6 +509,12 @@ export function LyricList({
     onSeekToLine(line)
   }, [onSeekToLine, scrollLineIntoListCenter, setAutoFollow])
 
+  // A cue counts into the lyric that starts exactly when the cue ends.
+  const resolveCountdownTargetLine = useCallback((cue: CountdownCue) => {
+    const targetLine = song.lyrics.find((line) => line.startMs === cue.endMs)
+    return targetLine ? lineElementsRef.current.get(targetLine.id) ?? null : null
+  }, [song.lyrics])
+
   const restoreAutoFollow = () => {
     setAutoFollow(true)
     if (activeLine) {
@@ -610,7 +616,12 @@ export function LyricList({
           className="follow-active-button"
         />
       ) : null}
-      <CountdownOverlay schedule={countdownSchedule} store={playbackTimeStore} />
+      <CountdownOverlay
+        resolveTargetLine={resolveCountdownTargetLine}
+        schedule={countdownSchedule}
+        scrollContainerRef={listRef}
+        store={playbackTimeStore}
+      />
       <div className="sr-only" aria-atomic="true" aria-live="polite">
         {activeAnnouncement}
       </div>

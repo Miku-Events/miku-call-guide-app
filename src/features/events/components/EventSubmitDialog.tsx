@@ -109,7 +109,7 @@ export function EventSubmitDialog({
   const openLogin = () => {
     if (!submissionApiBaseUrl) {
       setSubmissionError({
-        message: 'Submission API가 설정되지 않았습니다.',
+        message: '제보 기능이 아직 설정되지 않았어요.',
         retryGuidance: '운영자에게 설정 상태를 문의해 주세요.',
       })
       return
@@ -127,7 +127,7 @@ export function EventSubmitDialog({
       setAttributionConsent(false)
       idempotencyKeyRef.current = null
     } catch (error: unknown) {
-      const presentation = submissionErrorPresentation(error, '로그아웃하지 못했습니다.')
+      const presentation = submissionErrorPresentation(error, '로그아웃하지 못했어요.')
       setSubmissionError({
         ...presentation,
         retryGuidance: '잠시 후 로그아웃을 다시 시도해 주세요.',
@@ -196,7 +196,7 @@ export function EventSubmitDialog({
         if (submissionGeneration !== dialogGenerationRef.current) {
           return { success: false, ignored: true }
         }
-        const errorPresentation = submissionErrorPresentation(err, '일정 추가 요청에 실패했습니다.')
+        const errorPresentation = submissionErrorPresentation(err, '일정 추가 요청을 보내지 못했어요.')
         setSubmissionError(errorPresentation)
         setTurnstileToken(null)
         setTurnstileResetNonce((current) => current + 1)
@@ -229,7 +229,7 @@ export function EventSubmitDialog({
         if (submissionGeneration !== dialogGenerationRef.current) {
           return { success: false, ignored: true }
         }
-        const replayLabel = result.replayed ? '기존 수정 요청 이슈를 확인했습니다' : '수정 요청 이슈가 생성되었습니다'
+        const replayLabel = result.replayed ? '이미 보낸 수정 요청을 찾았어요' : '수정 요청을 보냈어요'
         setSubmissionSuccess(result.url ? `${replayLabel}: ${result.url}` : `${replayLabel}.`)
         closeDialog()
         return { success: true }
@@ -237,7 +237,7 @@ export function EventSubmitDialog({
         if (submissionGeneration !== dialogGenerationRef.current) {
           return { success: false, ignored: true }
         }
-        const errorPresentation = submissionErrorPresentation(err, '수정 요청에 실패했습니다.')
+        const errorPresentation = submissionErrorPresentation(err, '수정 요청을 보내지 못했어요.')
         setSubmissionError(errorPresentation)
         setTurnstileToken(null)
         setTurnstileResetNonce((current) => current + 1)
@@ -272,7 +272,7 @@ export function EventSubmitDialog({
           <div className="event-dialog-content mt-4">
             {submissionError ? (
               <div className="event-dialog-error" role="alert">
-                <strong>요청을 제출하지 못했습니다.</strong>
+                <strong>요청을 보내지 못했어요.</strong>
                 <p>{submissionError.message}</p>
                 {submissionError.requestId ? (
                   <p>요청 ID: <code>{submissionError.requestId}</code></p>
@@ -282,7 +282,7 @@ export function EventSubmitDialog({
             ) : null}
             {session.authenticated ? (
               <div className="event-session-row">
-                <p><strong>@{session.login ?? 'github-user'}</strong> 계정으로 로그인했습니다.</p>
+                <p><strong>@{session.login ?? 'github-user'}</strong> 계정으로 로그인했어요.</p>
                 <Button
                   className="event-logout-button"
                   isDisabled={isSubmitting || logoutPending}
@@ -297,7 +297,7 @@ export function EventSubmitDialog({
             {!session.authenticated ? (
               <EmptyState
                 title="GitHub 로그인 필요"
-                description="GitHub 로그인 후 요청을 제출할 수 있습니다."
+                description="GitHub에 로그인하면 요청을 보낼 수 있어요."
                 icon={<GitHubMarkIcon size={28} />}
                 actions={
                   <div className="event-login-actions">

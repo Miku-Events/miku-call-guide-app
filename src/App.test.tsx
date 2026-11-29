@@ -70,7 +70,7 @@ describe('App routes', () => {
       </MemoryRouter>,
     )
 
-    expect(await screen.findByRole('heading', { name: '페이지를 찾을 수 없습니다.' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: '찾는 페이지가 없어요' })).toBeInTheDocument()
   })
 
   it('keeps the privacy route available before spoiler acknowledgement', async () => {
@@ -93,7 +93,7 @@ describe('App routes', () => {
         <App />
       </MemoryRouter>,
     )
-    expect(await screen.findByRole('alert')).toHaveTextContent('페이지를 표시하지 못했습니다.')
+    expect(await screen.findByRole('alert')).toHaveTextContent('화면을 그리다 문제가 생겼어요')
 
     harness.catalogCrashes = false
     fireEvent.click(screen.getByRole('button', { name: 'Open events' }))

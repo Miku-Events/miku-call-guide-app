@@ -10,13 +10,13 @@ export function PageShellSkeleton() {
       topNav={
         <header className="app-top-bar sticky top-0 z-10">
           <div className="flex h-full min-w-0 items-center gap-3 sm:gap-6">
-            <a aria-label="Miku Call Guide" className="app-brand" href="#/">
+            <a aria-label="미쿠 콜 가이드" className="app-brand" href="#/">
               <span className="app-brand-mark" aria-hidden="true" />
-              <span className="app-brand-label">Miku Call Guide</span>
+              <span className="app-brand-label">미쿠 콜 가이드</span>
             </a>
-            <nav aria-label="Main navigation" className="flex items-center gap-4">
-              <span className="px-3 py-1 text-sm font-semibold opacity-50">Catalog</span>
-              <span className="px-3 py-1 text-sm font-semibold opacity-50">Events</span>
+            <nav aria-label="주 메뉴" className="flex items-center gap-4">
+              <span className="px-3 py-1 text-sm font-semibold opacity-50">곡 목록</span>
+              <span className="px-3 py-1 text-sm font-semibold opacity-50">일정</span>
             </nav>
           </div>
         </header>
@@ -24,7 +24,7 @@ export function PageShellSkeleton() {
     >
       <Layout className="app-main">
         <LayoutContent aria-busy data-testid="page-shell-loading-content">
-          <p className="sr-only" role="status">페이지를 불러오는 중입니다.</p>
+          <p className="sr-only" role="status">페이지를 불러오고 있어요.</p>
           <div className="app-heading-row px-4">
             <Skeleton width={180} height="2.2rem" radius={1} />
           </div>

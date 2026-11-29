@@ -119,7 +119,7 @@ describe('submission client HTTP contract', () => {
     } catch (error: unknown) {
       expect(error).toBeInstanceOf(SubmissionApiError)
       expect(submissionErrorPresentation(error, 'fallback')).toEqual({
-        message: 'Cloudflare 보호 계층에서 요청을 일시적으로 제한했습니다.',
+        message: '보안 보호 장치가 요청을 잠시 막았어요.',
         requestId: undefined,
         retryGuidance: '10초 후 다시 시도해 주세요.',
       })

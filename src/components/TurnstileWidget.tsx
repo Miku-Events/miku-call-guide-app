@@ -47,7 +47,7 @@ export function TurnstileWidget({
   const containerRef = useRef<HTMLDivElement>(null)
   const widgetIdRef = useRef<string | null>(null)
   const previousResetNonceRef = useRef(resetNonce)
-  const [status, setStatus] = useState('보안 검증이 필요합니다.')
+  const [status, setStatus] = useState('보안 확인이 필요해요.')
   const [hasError, setHasError] = useState(false)
   const siteKey = resolveTurnstileSiteKey(
     import.meta.env.VITE_CLOUDFLARE_TURNSTILE_SITE_KEY,
@@ -74,20 +74,20 @@ export function TurnstileWidget({
           callback: (token) => {
             if (isMounted) {
               setHasError(false)
-              setStatus('보안 검증이 완료되었습니다.')
+              setStatus('보안 확인이 끝났어요.')
               onVerify(token)
             }
           },
           'expired-callback': () => {
             if (isMounted) {
-              setStatus('보안 검증이 만료되었습니다. 다시 완료해 주세요.')
+              setStatus('보안 확인 시간이 지났어요. 다시 확인해 주세요.')
               onVerify(null)
             }
           },
           'error-callback': () => {
             if (isMounted) {
               setHasError(true)
-              setStatus('보안 검증에 실패했습니다. 다시 시도해 주세요.')
+              setStatus('보안 확인에 실패했어요. 다시 시도해 주세요.')
               onVerify(null)
             }
           },
@@ -95,7 +95,7 @@ export function TurnstileWidget({
       } catch (err) {
         console.error('Turnstile rendering failed:', err)
         setHasError(true)
-        setStatus('보안 검증을 불러오지 못했습니다. 다시 시도해 주세요.')
+        setStatus('보안 확인을 불러오지 못했어요. 다시 시도해 주세요.')
       }
     }
 
@@ -132,7 +132,7 @@ export function TurnstileWidget({
       window.turnstile.reset(widgetIdRef.current)
     }
     setHasError(false)
-    setStatus('보안 검증을 다시 완료해 주세요.')
+    setStatus('보안 확인을 다시 해 주세요.')
     onVerify(null)
   }, [onVerify, resetNonce])
 
@@ -143,7 +143,7 @@ export function TurnstileWidget({
         className="turnstile-container-wrapper"
         style={{ minHeight: '65px' }}
       >
-        보안 검증 설정 오류: Turnstile 사이트 키가 설정되지 않았습니다.
+        보안 확인 설정이 빠져 있어요(Turnstile 사이트 키 없음). 운영자에게 알려 주세요.
       </div>
     )
   }

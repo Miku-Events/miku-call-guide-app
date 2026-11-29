@@ -9,16 +9,45 @@
   color-scheme: dark;
 }
 
+/* Sits where the app header will be, so the first screen already belongs to the product. */
+.spoiler-disclaimer-brand {
+  display: flex;
+  height: 4rem;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  padding-inline: max(0.75rem, calc((100vw - 1500px) / 2 + 1.5rem));
+  color: var(--color-text-primary, #f4f4f5);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.spoiler-disclaimer-brand .app-brand-mark {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: var(--radius-full);
+  background: var(--miku-teal, #39c5bb);
+  box-shadow: 0 0 0 0.35rem rgba(57, 197, 187, 0.12);
+}
+
 dialog.spoiler-disclaimer-dialog {
+  border: 1px solid rgba(57, 197, 187, 0.34);
   color-scheme: dark;
 }
 
+/* The gate already paints the page; a clear backdrop keeps the brand row visible behind the dialog. */
 dialog.spoiler-disclaimer-dialog::backdrop {
-  background: var(--color-background-body, #09090b);
+  background: transparent;
   backdrop-filter: none;
 }
 
 .spoiler-disclaimer-confirm {
   width: 100%;
   min-height: var(--app-touch-target, 2.75rem);
+  background: var(--miku-teal, #39c5bb);
+  color: var(--miku-teal-ink, #050506);
+}
+
+.spoiler-disclaimer-confirm:hover {
+  background: #4fd3c9;
 }
