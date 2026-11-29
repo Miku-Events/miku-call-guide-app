@@ -187,8 +187,8 @@ describe('bundle budget', () => {
     expect(DEFAULT_BUNDLE_BUDGET).toEqual({
       mainJsBaselineBytes: Math.round(106 * 1024),
       mainJsGzipBytes: Math.floor(Math.round(106 * 1024) * 1.1),
-      totalCssBaselineBytes: Math.round(39.09 * 1024),
-      totalCssGzipBytes: Math.floor(Math.round(39.09 * 1024) * 1.1),
+      totalCssBaselineBytes: Math.round(41 * 1024),
+      totalCssGzipBytes: Math.floor(Math.round(41 * 1024) * 1.1),
       mainClosureJsGzipBytes: 118_640,
       mainClosureCssGzipBytes: 33_924,
       catalogRouteJsGzipBytes: 184_092,

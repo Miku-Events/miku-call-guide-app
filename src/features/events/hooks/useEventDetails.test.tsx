@@ -126,7 +126,7 @@ describe('useEventDetails', () => {
 
     expect(signal.aborted).toBe(true)
     expect(signal.reason).toMatchObject({ code: 'DATA_REQUEST_TIMEOUT', timeoutMs: 15_000 })
-    await waitFor(() => expect(result.current.error).toContain('timed out after 15 seconds'))
+    await waitFor(() => expect(result.current.error).toContain('일정 상세를 불러오지 못했어요'))
   })
 
   it('aborts sibling requests when one event detail fails', async () => {
@@ -145,7 +145,7 @@ describe('useEventDetails', () => {
     }))
 
     const { result } = renderHook(() => useEventDetails(monthResult as never, events as never))
-    await waitFor(() => expect(result.current.error).toBe('detail failed'))
+    await waitFor(() => expect(result.current.error).toBe('일정 상세를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.'))
 
     expect(fetchEventDetail).toHaveBeenCalledTimes(6)
     expect(signals).toHaveLength(6)

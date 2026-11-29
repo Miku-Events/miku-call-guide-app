@@ -28,7 +28,7 @@ describe('useEventCalendarIndex', () => {
       .mockResolvedValueOnce(result)
     const { result: hook } = renderHook(() => useEventCalendarIndex('https://example.test/manifest.json'))
 
-    await waitFor(() => expect(hook.current.error).toBe('temporary failure'))
+    await waitFor(() => expect(hook.current.error).toBe('일정을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.'))
     act(() => hook.current.retry())
     await waitFor(() => expect(hook.current.data).toEqual(result))
 

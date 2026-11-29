@@ -427,7 +427,7 @@ describe('complete manifest family snapshots', () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')))
     const stale = await fetchCallGuideManifest(rootUrl)
     expect(stale.source).toBe('cache')
-    expect(stale.warning).toMatch(/오래된|stale/i)
+    expect(stale.warning).toContain('그 사이 바뀐 내용이 있을 수 있어요')
 
     vi.setSystemTime(new Date('2026-07-31T00:00:00.001Z'))
     await expect(fetchCallGuideManifest(rootUrl)).rejects.toThrow('offline')

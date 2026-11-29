@@ -76,13 +76,26 @@
   aspect-ratio: 1;
   place-items: center;
   transform: translateX(-50%);
-  border: 1px solid var(--player-outline);
   border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--player-surface-raised) 84%, transparent);
-  color: var(--player-text);
-  box-shadow: var(--shadow-high);
-  backdrop-filter: blur(12px);
+  /* A solid teal disc: the lead-in is the brand's moment, distinct from the pink and cyan call chips. */
+  background: var(--miku-teal, #39c5bb);
+  color: var(--miku-teal-ink, #050506);
+  box-shadow: 0 0.5rem 1.4rem -0.4rem rgba(57, 197, 187, 0.55);
   pointer-events: none;
+}
+
+/* Beside the line being counted into: centred on its top edge, at the right where lyrics rarely reach. */
+.lyric-countdown[data-anchored="true"] {
+  top: var(--countdown-anchor-top);
+  right: 0.35rem;
+  bottom: auto;
+  left: auto;
+  width: clamp(3.25rem, 6vw, 4rem);
+  transform: translateY(-50%);
+}
+
+.lyric-countdown[data-anchored="true"] .lyric-countdown-number {
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
 }
 
 .lyric-countdown-number {
@@ -318,9 +331,11 @@
   margin-top: 0.15rem;
   font-size: 0.96rem;
   line-height: 1.35;
+  /* Hangul readings break between words, never inside one; overflow-wrap only rescues a word wider than the row. */
   overflow-wrap: anywhere;
+  text-wrap: pretty;
   white-space: pre-line;
-  word-break: break-word;
+  word-break: keep-all;
 }
 
 .lyric-line[data-has-below-calls="true"] .lyric-pronunciation {
@@ -571,7 +586,7 @@
   --player-text-muted: rgba(244, 244, 245, 0.66);
   --player-outline: var(--color-border, rgba(255, 255, 255, 0.1));
   --player-outline-soft: rgba(255, 255, 255, 0.07);
-  --player-accent: var(--color-text-cyan, #39c5bb);
+  --player-accent: var(--miku-teal, #39c5bb);
   color-scheme: dark;
   height: 100vh;
   height: 100dvh;
@@ -869,10 +884,11 @@
   filter: none;
 }
 
+/* The line being sung sits in a teal-tinted frame: the one brand-coloured region in practice. */
 .player-shell .lyric-line[data-active="true"] {
   border-color: transparent;
-  background: rgba(57, 197, 187, 0.04);
-  box-shadow: inset 4px 0 0 0 var(--player-accent);
+  background: rgba(57, 197, 187, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(57, 197, 187, 0.32);
 }
 
 .player-shell .lyric-original {
@@ -921,7 +937,7 @@
 }
 
 .player-shell .lyric-line[data-position="current"] .lyric-pronunciation {
-  color: #8af5ff;
+  color: var(--miku-teal-text, #6fd9cf);
   font-size: clamp(1.05rem, 0.98rem + 0.28vw, 1.25rem);
   font-weight: 650;
   text-align: left;
@@ -1251,8 +1267,49 @@
     font-size: 0.8rem !important;
   }
 
+  /* Video, next call and lyrics read as one practice column; the strip's row comes out of these seams. */
+  .player-grid {
+    row-gap: 0.35rem;
+  }
+
+  .player-video-panel {
+    padding-bottom: 0.35rem;
+  }
+
+  .live-lyrics-panel {
+    padding-top: 0.35rem;
+  }
+
+  /* One compact row between the video and the lyrics: the lookahead a fan reads before the line arrives. */
   .player-active-meta {
-    display: none !important;
+    min-width: 0;
+    gap: 0.45rem;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.75rem;
+  }
+
+  .player-active-meta-call {
+    min-width: 0;
+    font-size: 1rem;
+  }
+
+  /* The reading guide opens in flow below the legend, so it pushes the lyrics down instead of covering the active line. */
+  .call-legend-row {
+    flex-wrap: wrap;
+  }
+
+  .call-reading-guide[open] {
+    flex-basis: 100%;
+  }
+
+  .call-reading-guide[open] summary {
+    width: max-content;
+    margin-left: auto;
+  }
+
+  .call-reading-guide ul {
+    position: static;
+    margin-top: 0.4rem;
   }
 
   .player-video-stack {
@@ -1265,7 +1322,8 @@
     flex-direction: row !important;
     overflow-x: auto !important;
     white-space: nowrap !important;
-    max-height: 2.2rem !important;
+    /* Matches the 읽는 법 button beside it, so the row reads as one band. */
+    height: var(--app-touch-target, 2.75rem);
     padding: 0.2rem 0.45rem !important;
     margin-bottom: 0.35rem !important;
     gap: 0.4rem !important;
@@ -1277,7 +1335,7 @@
   }
 
   .call-kind-legend-title {
-    font-size: 0.62rem !important;
+    font-size: 0.75rem !important;
     padding-right: 0.3rem !important;
     border-right: 1px solid var(--player-outline-soft) !important;
     margin-right: 0.2rem !important;
@@ -1293,7 +1351,7 @@
 
   .call-kind-legend-item {
     padding: 0.12rem 0.38rem !important;
-    font-size: 0.68rem !important;
+    font-size: 0.75rem !important;
     gap: 0.25rem !important;
   }
 
@@ -1304,7 +1362,7 @@
   }
 
   .call-kind-copy strong {
-    font-size: 0.64rem !important;
+    font-size: 0.75rem !important;
   }
 
   /* Global Call Banner -> Horizontal scroll row */
@@ -1372,26 +1430,38 @@
     font-weight: 650 !important;
   }
 
-  .player-shell .lyric-pronunciation {
-    font-size: 0.84rem !important;
+  /*
+   * Phone type roles, loudest first: the Japanese line (unchanged), the filled
+   * call chip for the call happening now, the Hangul reading, then upcoming
+   * call previews. The reading holds the 1rem body floor because fans who
+   * cannot read kana follow it instead of the line above.
+   */
+  .player-shell .lyric-line[data-position="inactive"] .lyric-pronunciation {
+    font-size: 0.9rem;
   }
 
   .player-shell .lyric-line[data-position="current"] .lyric-pronunciation {
-    font-size: 0.92rem !important;
-    font-weight: 600 !important;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
   }
 
   .player-shell .call-lane {
-    min-height: calc(2.85rem + var(--call-lane-extra-stack, 0rem)) !important;
+    min-height: calc(3.05rem + var(--call-lane-extra-stack, 0rem)) !important;
   }
 
   .player-shell .call-marker-text {
-    padding: 0.22rem 0.5rem !important;
-    font-size: 1rem !important;
+    padding: 0.22rem 0.5rem;
+  }
+
+  .player-shell .call-marker[data-variant="active"] .call-marker-text {
+    padding: 0.26rem 0.6rem;
+    font-size: 1.125rem;
+    font-weight: 850;
   }
 
   .player-shell .call-marker[data-variant="preview"] .call-marker-text {
-    font-size: 0.82rem !important;
+    font-size: 0.85rem;
   }
 
   .player-shell .call-arrow {
@@ -1444,10 +1514,6 @@
 
   .player-title-block h1 {
     font-size: 1.12rem !important;
-  }
-
-  .player-shell .lyric-line[data-position="current"] .lyric-original {
-    font-size: clamp(1.6rem, 1.3rem + 0.9vw, 1.85rem) !important;
   }
 
   .player-shell .lyric-line[data-position="inactive"] .lyric-original {

@@ -28,7 +28,7 @@ describe('YouTubePlayer', () => {
     render(<YouTubePlayer durationMs={360000} onTimeUpdate={vi.fn()} startOffsetMs={0} videoId={VIDEO_ID} />)
 
     expect(screen.getByTestId('youtube-player')).toHaveAttribute('aria-busy', 'true')
-    expect(screen.getByRole('status')).toHaveTextContent('YouTube 플레이어를 불러오는 중입니다.')
+    expect(screen.getByRole('status')).toHaveTextContent('YouTube 영상을 불러오고 있어요.')
   })
 
   it('seeks to the runtime timestamp directly', async () => {
@@ -117,7 +117,7 @@ describe('YouTubePlayer', () => {
 
     render(<YouTubePlayer durationMs={360000} onTimeUpdate={vi.fn()} startOffsetMs={0} videoId={VIDEO_ID} />)
 
-    expect(await screen.findByText('YouTube 플레이어가 준비되었습니다.')).toHaveAttribute('role', 'status')
+    expect(await screen.findByText('YouTube 영상이 준비됐어요.')).toHaveAttribute('role', 'status')
     expect(screen.getByTestId('youtube-player')).toHaveAttribute('aria-busy', 'false')
     expect(receivedElement).toBeInstanceOf(HTMLElement)
   })
@@ -135,7 +135,7 @@ describe('YouTubePlayer', () => {
 
     render(<YouTubePlayer durationMs={360000} onTimeUpdate={vi.fn()} startOffsetMs={0} videoId={VIDEO_ID} />)
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('YouTube 플레이어를 시작하지 못했습니다.')
+    expect(await screen.findByRole('alert')).toHaveTextContent('YouTube 영상을 재생하지 못했어요.')
     expect(screen.getByRole('button', { name: '다시 시도' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'YouTube에서 열기' })).toHaveAttribute(
       'href',
@@ -169,7 +169,7 @@ describe('YouTubePlayer', () => {
     render(<YouTubePlayer durationMs={360000} onTimeUpdate={vi.fn()} startOffsetMs={0} videoId={VIDEO_ID} />)
     fireEvent.click(await screen.findByRole('button', { name: '다시 시도' }))
 
-    expect(await screen.findByText('YouTube 플레이어가 준비되었습니다.')).toHaveAttribute('role', 'status')
+    expect(await screen.findByText('YouTube 영상이 준비됐어요.')).toHaveAttribute('role', 'status')
     expect(Player).toHaveBeenCalledTimes(2)
     expect(firstInstance.destroy).toHaveBeenCalledOnce()
     expect(retryHost).not.toBe(firstHost)
@@ -188,7 +188,7 @@ describe('YouTubePlayer', () => {
     await act(async () => {})
     await act(async () => vi.advanceTimersByTimeAsync(10_000))
 
-    expect(screen.getByRole('alert')).toHaveTextContent('YouTube 플레이어 준비 시간이 초과되었습니다.')
+    expect(screen.getByRole('alert')).toHaveTextContent('YouTube 영상이 너무 오래 걸려서 멈췄어요.')
   })
 
   it('ignores a late ready callback after the ready timeout has failed', async () => {
@@ -207,12 +207,12 @@ describe('YouTubePlayer', () => {
     render(<YouTubePlayer durationMs={360000} onTimeUpdate={vi.fn()} startOffsetMs={0} videoId={VIDEO_ID} />)
     await act(async () => {})
     await act(async () => vi.advanceTimersByTimeAsync(10_000))
-    expect(screen.getByRole('alert')).toHaveTextContent('YouTube 플레이어 준비 시간이 초과되었습니다.')
+    expect(screen.getByRole('alert')).toHaveTextContent('YouTube 영상이 너무 오래 걸려서 멈췄어요.')
 
     await act(async () => notifyReady?.())
 
-    expect(screen.getByRole('alert')).toHaveTextContent('YouTube 플레이어 준비 시간이 초과되었습니다.')
-    expect(screen.queryByText('YouTube 플레이어가 준비되었습니다.')).not.toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('YouTube 영상이 너무 오래 걸려서 멈췄어요.')
+    expect(screen.queryByText('YouTube 영상이 준비됐어요.')).not.toBeInTheDocument()
     expect(instance.destroy).toHaveBeenCalledOnce()
   })
 

@@ -162,7 +162,7 @@ test('[CAT-D-03] shows catalog retry when cached manifest data is being used', {
   shouldFail = true
   await page.reload()
 
-  await expect(page.locator('.app-status-banner')).toContainText('캐시를 사용 중입니다.')
+  await expect(page.locator('.app-status-banner')).toContainText('저장해 둔 내용을 보여 드리고 있어요')
   await expect(page.getByRole('button', { name: '다시 시도' })).toBeVisible()
   await expect(page.locator('.catalog-song-card', { hasText: '퓨처 라이트 샘플' })).toBeVisible()
 

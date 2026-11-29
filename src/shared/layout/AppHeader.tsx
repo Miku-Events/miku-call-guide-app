@@ -44,13 +44,13 @@ export function AppHeader({ activeNav, endContent }: AppHeaderProps) {
   return (
     <header className={`${className} sticky top-0 z-10`}>
       <div className="flex h-full min-w-0 items-center gap-3 sm:gap-6">
-        <a aria-label="Miku Call Guide" className="app-brand" href="#/">
+        <a aria-label="미쿠 콜 가이드" className="app-brand" href="#/">
           <span
             className="app-brand-mark"
             aria-hidden="true"
             style={{ background: isPlayer ? 'var(--player-accent)' : 'var(--app-accent)' }}
           />
-          <span className="app-brand-label">Miku Call Guide</span>
+          <span className="app-brand-label">미쿠 콜 가이드</span>
         </a>
 
         <nav aria-label="주 메뉴" className="flex min-w-0 items-center gap-1">

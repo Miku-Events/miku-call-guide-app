@@ -126,7 +126,7 @@ describe('fetch manifest helpers', () => {
     const result = await fetchCallGuideManifest('https://example.test/manifest.json')
 
     expect(result.source).toBe('cache')
-    expect(result.warning).toContain('캐시')
+    expect(result.warning).toContain('저장해 둔 내용을 보여 드리고 있어요')
     expect(offlineFetch).toHaveBeenCalledTimes(2)
   })
 

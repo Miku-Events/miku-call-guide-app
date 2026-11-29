@@ -115,7 +115,7 @@ export function useEventDetails(
         return
       }
       if (!cancelled) {
-        setError(loadError instanceof Error ? loadError.message : 'Event detail load failed.')
+        setError('일정 상세를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.')
       }
     })
 

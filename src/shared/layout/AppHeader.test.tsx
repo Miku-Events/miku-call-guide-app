@@ -14,9 +14,9 @@ describe('AppHeader', () => {
   it('renders the GitHub action as one accessible link control', () => {
     render(<AppHeader activeNav="catalog" />)
 
-    const brand = screen.getByRole('link', { name: 'Miku Call Guide' })
+    const brand = screen.getByRole('link', { name: '미쿠 콜 가이드' })
     expect(brand).toHaveAttribute('href', '#/')
-    expect(brand.querySelector('.app-brand-label')).toHaveTextContent('Miku Call Guide')
+    expect(brand.querySelector('.app-brand-label')).toHaveTextContent('미쿠 콜 가이드')
 
     const link = screen.getByRole('link', { name: 'GitHub 저장소' })
     expect(link.tagName).toBe('A')

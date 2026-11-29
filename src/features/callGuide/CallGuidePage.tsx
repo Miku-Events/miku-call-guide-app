@@ -39,12 +39,13 @@ function isAbortError(error: unknown): boolean {
   return Boolean(error && typeof error === 'object' && 'name' in error && error.name === 'AbortError')
 }
 
-function errorMessage(error: unknown, fallback: string): string {
-  if (error && typeof error === 'object' && 'message' in error && typeof error.message === 'string') {
-    return error.message
-  }
-  return fallback
-}
+// Shown to fans in place of internal error text; each one says what failed and what to do next.
+const loadFailureMessages = {
+  missingSong: '어떤 곡을 열지 알 수 없어요. 곡 목록에서 다시 골라 주세요.',
+  manifest: '곡 목록을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.',
+  songNotFound: '이 곡의 콜 가이드를 찾지 못했어요. 주소가 바뀌었을 수 있으니 곡 목록에서 다시 골라 주세요.',
+  song: '곡 가이드를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.',
+} as const
 
 export function CallGuidePage() {
   const { songId } = useParams()
@@ -90,7 +91,7 @@ export function CallGuidePage() {
       if (!songId) {
         await Promise.resolve()
         if (!cancelled) {
-          setLoadError({ requestKey, message: 'Song id was missing.', stage: 'manifest' })
+          setLoadError({ requestKey, message: loadFailureMessages.missingSong, stage: 'manifest' })
         }
         return
       }
@@ -111,7 +112,7 @@ export function CallGuidePage() {
         if (!cancelled) {
           setLoadError({
             requestKey,
-            message: errorMessage(loadError, 'Manifest load failed.'),
+            message: loadFailureMessages.manifest,
             stage: 'manifest',
           })
         }
@@ -123,7 +124,7 @@ export function CallGuidePage() {
         if (!cancelled) {
           setLoadError({
             requestKey,
-            message: `Song "${songId}" was not found in manifest.`,
+            message: loadFailureMessages.songNotFound,
             stage: 'manifest',
           })
         }
@@ -159,7 +160,7 @@ export function CallGuidePage() {
         if (!cancelled) {
           setLoadError({
             requestKey,
-            message: errorMessage(loadError, 'Song load failed.'),
+            message: loadFailureMessages.song,
             stage: 'song',
           })
         }
@@ -187,7 +188,7 @@ export function CallGuidePage() {
       const artist = localizedText(song.metadata.artist, 'ko', ['ja', 'en'])
       document.title = `${title} (${artist}) - 콜 가이드 - 하츠네 미쿠 콜 가이드`
     } else {
-      document.title = '곡 상세 - 하츠네 미쿠 콜 가이드'
+      document.title = '곡 가이드 - 하츠네 미쿠 콜 가이드'
     }
   }, [song])
 
@@ -254,7 +255,7 @@ export function CallGuidePage() {
                   <div className="flex items-center gap-3">
                     <StatusDot
                       variant={currentManifestResult?.source === 'cache' || currentSongResult?.source === 'cache' ? 'accent' : 'success'}
-                      label={currentManifestResult?.source === 'cache' || currentSongResult?.source === 'cache' ? 'cached' : 'live'}
+                      label={currentManifestResult?.source === 'cache' || currentSongResult?.source === 'cache' ? '저장된 가이드' : '최신 가이드'}
                     />
                     <div className="player-clock font-mono text-sm px-2 py-0.5 rounded-[var(--radius-inner)] border border-[var(--color-border)] bg-[var(--color-background-surface)]">
                       <PlaybackClock active={Boolean(song)} store={playbackTimeStore} />
@@ -294,7 +295,7 @@ export function CallGuidePage() {
                 />
                 <Button
                   href="/"
-                  label="카탈로그로 돌아가기"
+                  label="곡 목록으로 돌아가기"
                   variant="ghost"
                 />
               </div>
@@ -385,7 +386,7 @@ export function CallGuidePage() {
           ) : !error ? (
             <div className="player-grid">
               <p className="px-4 text-sm text-[var(--color-text-secondary)]" role="status">
-                곡 가이드를 불러오는 중입니다.
+                곡 가이드를 불러오고 있어요.
               </p>
               <section className="player-video-panel">
                 <div className="player-video-stack flex flex-col gap-4">

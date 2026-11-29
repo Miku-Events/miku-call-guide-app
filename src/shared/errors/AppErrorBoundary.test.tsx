@@ -38,13 +38,13 @@ describe('AppErrorBoundary', () => {
       </AppErrorBoundary>,
     )
 
-    expect(screen.getByRole('alert')).toHaveTextContent('페이지를 표시하지 못했습니다.')
+    expect(screen.getByRole('alert')).toHaveTextContent('화면을 그리다 문제가 생겼어요')
     expect(screen.getByRole('main')).toHaveAttribute('id', 'astryx-app-shell-main')
     expect(screen.getByTestId('skip-to-content')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: '다시 시도' }))
 
     expect(reloadPage).toHaveBeenCalledOnce()
-    expect(screen.getByRole('alert')).toHaveTextContent('페이지를 표시하지 못했습니다.')
+    expect(screen.getByRole('alert')).toHaveTextContent('화면을 그리다 문제가 생겼어요')
   })
 
   it('clears the captured error when the route reset key changes', () => {

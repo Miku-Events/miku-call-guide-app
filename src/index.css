@@ -18,6 +18,15 @@
 }
 
 :root {
+  /*
+   * Miku teal is the one brand hue. The neutral theme's cyan (#9edef0) reads as
+   * a generic sky blue, so accents point here instead of at --color-text-cyan.
+   * #39c5bb is 9.4:1 on the page and carries near-black text at 9.8:1;
+   * the lighter text tint is for small text such as the Hangul reading.
+   */
+  --miku-teal: #39c5bb;
+  --miku-teal-text: #6fd9cf;
+  --miku-teal-ink: #050506;
   color: var(--color-text-primary);
   background: var(--color-background-body);
   font-family:
@@ -48,6 +57,9 @@ h1, h2, h3, h4, h5, h6 {
 
 body {
   margin: 0;
+  /* Korean wraps between words, never inside one; a word wider than its box may still break. Lyric rows opt back out. */
+  overflow-wrap: break-word;
+  word-break: keep-all;
   min-width: 320px;
   height: 100%;
   overflow: hidden;
@@ -104,7 +116,7 @@ button {
   --app-text-muted: var(--color-text-secondary, rgba(244, 244, 245, 0.46));
   --app-outline: var(--color-border, rgba(255, 255, 255, 0.1));
   --app-outline-strong: var(--color-border-teal, rgba(57, 197, 187, 0.34));
-  --app-accent: var(--color-text-cyan, #39c5bb);
+  --app-accent: var(--miku-teal, #39c5bb);
   display: flex;
   height: 100vh;
   height: 100dvh;

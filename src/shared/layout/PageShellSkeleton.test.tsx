@@ -15,6 +15,6 @@ describe('PageShellSkeleton', () => {
     render(<PageShellSkeleton />)
 
     expect(screen.getByTestId('page-shell-loading-content')).toHaveAttribute('aria-busy', 'true')
-    expect(screen.getByRole('status')).toHaveTextContent('페이지를 불러오는 중입니다.')
+    expect(screen.getByRole('status')).toHaveTextContent('페이지를 불러오고 있어요.')
   })
 })

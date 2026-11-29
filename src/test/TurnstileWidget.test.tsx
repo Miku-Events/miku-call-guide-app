@@ -28,13 +28,13 @@ describe('TurnstileWidget', () => {
       render(<TurnstileWidget action={action} onVerify={onVerify} />)
 
       await waitFor(() => expect(turnstileRender).toHaveBeenCalledOnce())
-      expect(screen.getByRole('status')).toHaveTextContent('보안 검증이 필요합니다')
+      expect(screen.getByRole('status')).toHaveTextContent('보안 확인이 필요해요')
       const options = turnstileRender.mock.calls[0]?.[1]
       expect(options).toMatchObject({ action })
 
       act(() => options?.callback('verified-token'))
       expect(onVerify).toHaveBeenCalledWith('verified-token')
-      expect(screen.getByRole('status')).toHaveTextContent('보안 검증이 완료되었습니다')
+      expect(screen.getByRole('status')).toHaveTextContent('보안 확인이 끝났어요')
     },
   )
 
@@ -57,7 +57,7 @@ describe('TurnstileWidget', () => {
 
     await waitFor(() => expect(reset).toHaveBeenCalledWith('widget-id'))
     expect(onVerify).toHaveBeenLastCalledWith(null)
-    expect(screen.getByRole('status')).toHaveTextContent('보안 검증을 다시 완료해 주세요')
+    expect(screen.getByRole('status')).toHaveTextContent('보안 확인을 다시 해 주세요')
   })
 
   it('announces a production configuration error and never renders or verifies without a site key', async () => {
@@ -73,7 +73,7 @@ describe('TurnstileWidget', () => {
 
     render(<TurnstileWidget action="event_submit" onVerify={onVerify} />)
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('보안 검증 설정 오류')
+    expect(await screen.findByRole('alert')).toHaveTextContent('보안 확인 설정이 빠져 있어요')
     expect(turnstileRender).not.toHaveBeenCalled()
     expect(onVerify).not.toHaveBeenCalled()
   })

@@ -118,7 +118,7 @@ export function submissionErrorPresentation(
   if (!(error instanceof SubmissionApiError)) {
     return {
       message: error instanceof Error ? error.message : fallbackMessage,
-      retryGuidance: '보안 검증을 다시 완료한 뒤 재시도해 주세요.',
+      retryGuidance: '보안 확인을 다시 한 뒤 시도해 주세요.',
     }
   }
 
@@ -133,8 +133,8 @@ export function submissionErrorPresentation(
   if (error.status === 429) {
     return {
       message: error.requestId
-        ? '요청이 너무 많아 일시적으로 제한되었습니다.'
-        : 'Cloudflare 보호 계층에서 요청을 일시적으로 제한했습니다.',
+        ? '요청이 너무 많아 잠시 막혔어요.'
+        : '보안 보호 장치가 요청을 잠시 막았어요.',
       requestId: error.requestId,
       retryGuidance: retryAfterGuidance(error.retryAfter),
     }
@@ -142,16 +142,16 @@ export function submissionErrorPresentation(
 
   if (error.status === 403 && error.code === 'submissions_disabled') {
     return {
-      message: '현재 일정 제보와 수정 요청 기능이 일시 중지되어 있습니다.',
+      message: '지금은 일정 제보와 수정 요청을 잠시 쉬고 있어요.',
       requestId: error.requestId,
-      retryGuidance: '읽기 기능은 계속 이용할 수 있습니다. 운영자가 기능을 다시 열 때까지 기다려 주세요.',
+      retryGuidance: '일정과 곡 목록은 그대로 볼 수 있어요. 다시 열릴 때까지 기다려 주세요.',
     }
   }
 
   return {
     message: fallbackMessage,
     requestId: error.requestId,
-    retryGuidance: '보안 검증을 다시 완료한 뒤 재시도해 주세요.',
+    retryGuidance: '보안 확인을 다시 한 뒤 시도해 주세요.',
   }
 }
 
@@ -191,7 +191,7 @@ export function githubLoginUrl(apiBaseUrl: string, returnTo: string): string {
 
 export function createIdempotencyKey(): string {
   if (typeof globalThis.crypto?.randomUUID !== 'function') {
-    throw new Error('이 브라우저에서는 안전한 제출 식별자를 생성할 수 없습니다.')
+    throw new Error('이 브라우저에서는 요청을 안전하게 보낼 수 없어요. 다른 브라우저로 시도해 주세요.')
   }
   return globalThis.crypto.randomUUID()
 }

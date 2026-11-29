@@ -39,13 +39,13 @@ export class AppErrorBoundary extends Component<AppErrorBoundaryProps, AppErrorB
       return (
         <RecoveryPageShell>
           <section className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-12" role="alert">
-            <h1 className="text-2xl font-bold">페이지를 표시하지 못했습니다.</h1>
+            <h1 className="text-2xl font-bold">화면을 그리다 문제가 생겼어요</h1>
             <p className="text-[var(--color-text-secondary)]">
-              일시적인 오류일 수 있습니다. 다시 시도하거나 카탈로그로 돌아가 주세요.
+              잠깐 생긴 문제일 수 있어요. 다시 시도하거나 곡 목록으로 돌아가 주세요.
             </p>
             <div className="flex flex-wrap gap-2">
               <Button label="다시 시도" onClick={this.retry} variant="secondary" />
-              <Button href="/" label="카탈로그로 돌아가기" variant="ghost" />
+              <Button href="/" label="곡 목록으로 돌아가기" variant="ghost" />
             </div>
           </section>
         </RecoveryPageShell>

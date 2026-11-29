@@ -14,9 +14,9 @@ describe('NotFoundPage', () => {
   it('offers a catalog recovery path', () => {
     render(<NotFoundPage />)
 
-    expect(screen.getByRole('heading', { name: '페이지를 찾을 수 없습니다.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: '찾는 페이지가 없어요' })).toBeInTheDocument()
     expect(screen.getByRole('main')).toHaveAttribute('id', 'astryx-app-shell-main')
     expect(screen.getByTestId('skip-to-content')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: '카탈로그로 돌아가기' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: '곡 목록으로 돌아가기' })).toHaveAttribute('href', '/')
   })
 })

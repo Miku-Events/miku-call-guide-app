@@ -119,7 +119,7 @@ export function EventDetailSheet({
       <div className="event-detail-heading">
         <div>
           <p>선택한 날짜</p>
-          <h2 id="event-detail-heading">{selectedDate ? formatDateLabel(selectedDate) : '날짜를 선택하세요'}</h2>
+          <h2 id="event-detail-heading">{selectedDate ? formatDateLabel(selectedDate) : '날짜를 골라 주세요'}</h2>
         </div>
         <div className="event-detail-heading-actions">
           <button
@@ -218,8 +218,8 @@ export function EventDetailSheet({
           })
         ) : (
           <EmptyState
-            title="예정된 이벤트가 없습니다"
-            description={`선택하신 날짜(${formatDateLabel(selectedDate)})에 예정된 이벤트가 없습니다.`}
+            title="이 날에는 일정이 없어요"
+            description={`${formatDateLabel(selectedDate)}에 등록된 일정이 없어요.`}
             icon={<CalendarDays size={28} />}
             actions={!submissionReadOnly ? (
               <Button

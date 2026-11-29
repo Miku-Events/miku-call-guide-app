@@ -22,6 +22,7 @@ import { useCatalogThumbnailObserver } from './useCatalogThumbnailObserver'
 import { CatalogCardGridSkeleton } from './CatalogCardGridSkeleton'
 
 const PREFETCH_KEY_LIMIT = 5
+const manifestLoadFailureMessage = '곡 목록을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.'
 
 export function CatalogPage() {
   const [manifestResult, setManifestResult] = useState<LoadResult<CallGuideManifest> | null>(null)
@@ -71,10 +72,10 @@ export function CatalogPage() {
       if (!controller.signal.aborted && retryAttemptRef.current === attempt) {
         acceptManifest(result)
       }
-    } catch (loadError) {
+    } catch {
       if (!controller.signal.aborted && retryAttemptRef.current === attempt) {
         if (!catalogSnapshotRef.current) {
-          setError(loadError instanceof Error ? loadError.message : 'Manifest load failed.')
+          setError(manifestLoadFailureMessage)
         }
       }
     } finally {
@@ -101,13 +102,13 @@ export function CatalogPage() {
         if (!cancelled) {
           acceptManifest(result)
         }
-      } catch (loadError) {
+      } catch {
         if (controller.signal.aborted) {
           return
         }
         if (!cancelled) {
           setManifestResult(null)
-          setError(loadError instanceof Error ? loadError.message : 'Manifest load failed.')
+          setError(manifestLoadFailureMessage)
         }
       }
     }
@@ -181,7 +182,7 @@ export function CatalogPage() {
   useEffect(() => cancelHoverPrefetch, [cancelHoverPrefetch])
 
   useEffect(() => {
-    document.title = '곡 카탈로그 - 하츠네 미쿠 콜 가이드'
+    document.title = '곡 목록 - 하츠네 미쿠 콜 가이드'
   }, [])
 
   useEffect(() => {
@@ -246,11 +247,12 @@ export function CatalogPage() {
           <div className="flex items-center bg-[var(--color-background-raised)] border border-[var(--color-border-subtle)] p-0.5 rounded-[var(--radius-element)]" aria-label="곡 목록 보기 방식" role="group">
             <button
               type="button"
+              aria-pressed={viewMode === 'songs'}
               data-active={viewMode === 'songs' ? 'true' : 'false'}
               onClick={() => setViewMode('songs')}
               className={`flex min-h-[var(--app-touch-target)] items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-[var(--radius-inner)] transition-all ${
                 viewMode === 'songs'
-                  ? 'bg-[var(--color-background-primary)] text-[var(--color-text-primary-on-blend)] shadow-sm'
+                  ? 'bg-[var(--app-accent)] text-[var(--miku-teal-ink)] font-bold'
                   : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-background-hover)]'
               }`}
             >
@@ -259,11 +261,12 @@ export function CatalogPage() {
             </button>
             <button
               type="button"
+              aria-pressed={viewMode === 'events'}
               data-active={viewMode === 'events' ? 'true' : 'false'}
               onClick={() => setViewMode('events')}
               className={`flex min-h-[var(--app-touch-target)] items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-[var(--radius-inner)] transition-all ${
                 viewMode === 'events'
-                  ? 'bg-[var(--color-background-primary)] text-[var(--color-text-primary-on-blend)] shadow-sm'
+                  ? 'bg-[var(--app-accent)] text-[var(--miku-teal-ink)] font-bold'
                   : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-background-hover)]'
               }`}
             >
@@ -320,7 +323,7 @@ export function CatalogPage() {
             container="card"
             title={
               <span>
-                이벤트 <strong>{localizedText((manifestResult?.data.eventRegistry ?? {})[selectedTag]?.title ?? fallbackEventTitle(selectedTag), 'ko', ['ja', 'en'])}</strong>의 수록곡을 보고 있습니다.
+                공연 <strong>{localizedText((manifestResult?.data.eventRegistry ?? {})[selectedTag]?.title ?? fallbackEventTitle(selectedTag), 'ko', ['ja', 'en'])}</strong>의 수록곡을 보고 있어요.
               </span>
             }
             endContent={
@@ -340,9 +343,15 @@ export function CatalogPage() {
 
       <div aria-busy={isRetrying} className="catalog-content-layout">
         <div className="sr-only" aria-live="polite">
-          {query ? `검색 결과가 ${resultCount}개 있습니다.` : `전체 ${songCount}개의 곡이 있습니다.`}
+          {!manifestResult
+            ? null
+            : query
+            ? `검색 결과가 ${resultCount}곡 있어요.`
+            : selectedTag && viewMode === 'songs'
+              ? `이 공연의 수록곡이 ${filteredSongs.length}곡 있어요.`
+              : `전체 ${songCount}곡이 있어요.`}
         </div>
-        <section className="catalog-content-panel" aria-label="Call guide songs">
+        <section className="catalog-content-panel" aria-label="곡 목록">
           {manifestResult && viewMode === 'events' ? (
             <div className="catalog-event-grid">
               {eventFolders.map((folder) => {
@@ -387,8 +396,8 @@ export function CatalogPage() {
               </div>
               {filteredSongs.length === 0 ? (
                 <EmptyState
-                  title="검색 결과가 없습니다"
-                  description={`입력하신 검색어 '${query}'에 일치하는 곡이 없습니다. 다른 검색어를 입력하시거나 필터를 초기화해 보세요.`}
+                  title="찾는 곡이 없어요"
+                  description={`'${query}'에 맞는 곡이 없어요. 다른 말로 검색하거나 검색을 초기화해 보세요.`}
                   icon={<Search size={32} />}
                   actions={
                     <Button

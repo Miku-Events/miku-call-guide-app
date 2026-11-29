@@ -35,7 +35,7 @@ vi.mock('../submissionClient', () => ({
   logoutSubmissionSession: harness.logoutSubmissionSession,
   submissionErrorPresentation: (error: unknown, fallback: string) => ({
     message: error instanceof Error ? error.message : fallback,
-    retryGuidance: '보안 검증을 다시 완료한 뒤 재시도해 주세요.',
+    retryGuidance: '보안 확인을 다시 한 뒤 시도해 주세요.',
   }),
   submitEventSubmission: harness.submitEventSubmission,
   submitEditRequest: harness.submitEditRequest,
@@ -158,7 +158,7 @@ describe('EventSubmitDialog recovery', () => {
 
     const alert = await screen.findByRole('alert')
     expect(alert).toHaveTextContent('요청이 거부되었습니다.')
-    expect(alert).toHaveTextContent('보안 검증을 다시 완료한 뒤 재시도해 주세요')
+    expect(alert).toHaveTextContent('보안 확인을 다시 한 뒤 시도해 주세요')
     expect(screen.getByRole('dialog')).toContainElement(alert)
     expect(props.setSubmissionSuccess).not.toHaveBeenCalled()
     expect(screen.getByRole('button', { name: '제보 보내기' })).toBeDisabled()

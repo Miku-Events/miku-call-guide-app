@@ -149,11 +149,11 @@ test('[A11-D-02] keeps submission errors inside the dialog and announces only su
   await submitButton.click()
 
   const dialogError = dialog.locator('.event-dialog-error[role="alert"]')
-  await expect(dialogError).toContainText('요청을 제출하지 못했습니다.')
-  await expect(dialogError).toContainText('보안 검증을 다시 완료한 뒤 재시도해 주세요.')
+  await expect(dialogError).toContainText('요청을 보내지 못했어요.')
+  await expect(dialogError).toContainText('보안 확인을 다시 한 뒤 시도해 주세요.')
   const pageSuccessStatus = page.getByRole('status').filter({ hasText: '일정 제보를 보냈어요' })
   await expect(pageSuccessStatus).toHaveCount(0)
-  await expect(dialog.getByText('보안 검증을 다시 완료해 주세요.')).toBeVisible()
+  await expect(dialog.getByText('보안 확인을 다시 해 주세요.')).toBeVisible()
   await expect(submitButton).toBeDisabled()
 
   await page.evaluate(() => {
@@ -231,8 +231,8 @@ test('[A11-D-04] uses the skip link without replacing the HashRouter route', { t
 
 test('[A11-D-05] recovers from wildcard routes and returns to the catalog', { tag: '@desktop' }, async ({ page }) => {
   await page.goto('/?mockPlayer=1#/does-not-exist')
-  await expect(page.getByRole('heading', { name: '페이지를 찾을 수 없습니다.' })).toBeVisible()
-  await page.getByRole('link', { name: '카탈로그로 돌아가기' }).click()
+  await expect(page.getByRole('heading', { name: '찾는 페이지가 없어요' })).toBeVisible()
+  await page.getByRole('link', { name: '곡 목록으로 돌아가기' }).click()
   await expect(page.getByRole('heading', { name: '콜 가이드' })).toBeVisible()
 })
 
@@ -256,8 +256,8 @@ test('[A11-D-06] retries a failed song request and offers a working catalog reco
   expect(attempts).toBe(2)
 
   await page.goto('/?mockPlayer=1#/songs/not-in-manifest')
-  await expect(page.getByRole('alert')).toContainText('was not found in manifest')
-  await page.getByRole('link', { name: '카탈로그로 돌아가기' }).click()
+  await expect(page.getByRole('alert')).toContainText('이 곡의 콜 가이드를 찾지 못했어요')
+  await page.getByRole('link', { name: '곡 목록으로 돌아가기' }).click()
   await expect(page.getByRole('heading', { name: '콜 가이드' })).toBeVisible()
 })
 
@@ -305,14 +305,14 @@ test('[A11-D-07] recovers from a YouTube script error and keeps the external fal
   await expect(player).toHaveAttribute('aria-busy', 'true')
   releaseFirstScript()
   const playerAlert = player.getByRole('alert')
-  await expect(playerAlert).toContainText('YouTube 플레이어를 불러오지 못했습니다.')
+  await expect(playerAlert).toContainText('YouTube 영상을 불러오지 못했어요.')
   await expect(playerAlert.getByRole('link', { name: 'YouTube에서 열기' })).toHaveAttribute(
     'href',
     'https://www.youtube.com/watch?v=M7lc1UVf-VE',
   )
 
   await playerAlert.getByRole('button', { name: '다시 시도' }).click()
-  await expect(player.getByRole('status')).toContainText('YouTube 플레이어가 준비되었습니다.')
+  await expect(player.getByRole('status')).toContainText('YouTube 영상이 준비됐어요.')
   await expect(player).toHaveAttribute('aria-busy', 'false')
   const videoFrame = page.locator('.video-frame')
   const iframe = player.locator('.youtube-player-host > iframe')
