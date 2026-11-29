@@ -89,7 +89,7 @@ export async function assertPreviewReadOnly(page) {
       ))
     return {
       hasReadOnlyLabel: text.includes('미리보기 · 읽기 전용')
-        && text.includes('로그인, 일정 제보, 수정 요청'),
+        && text.includes('로그인과 일정 제보·수정 요청'),
       hasSubmissionButton: submissionButton,
       hasOauthControl: oauthControl,
       hasTurnstile: Boolean(document.querySelector([
