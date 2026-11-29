@@ -132,7 +132,7 @@ test('[CAT-D-02] shows catalog retry only when the initial manifest request fail
 
   await page.goto('/?mockPlayer=1')
 
-  await expect(page.getByRole('alert')).toContainText('Request failed with 500.')
+  await expect(page.getByRole('alert')).toContainText('곡 목록을 불러오지 못했어요.')
   await expect(page.getByRole('button', { name: '다시 시도' })).toBeVisible()
   await expect(page.getByRole('button', { name: /Reload/ })).toHaveCount(0)
 

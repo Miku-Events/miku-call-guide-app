@@ -250,7 +250,7 @@ test('[A11-D-06] retries a failed song request and offers a working catalog reco
   })
 
   await page.goto('/?mockPlayer=1#/songs/future-light-sample')
-  await expect(page.getByRole('alert')).toContainText('Song request failed with 503.')
+  await expect(page.getByRole('alert')).toContainText('곡 가이드를 불러오지 못했어요.')
   await page.getByRole('button', { name: '다시 시도' }).click()
   await expect(page.getByRole('heading', { name: '퓨처 라이트 샘플' })).toBeVisible()
   expect(attempts).toBe(2)
